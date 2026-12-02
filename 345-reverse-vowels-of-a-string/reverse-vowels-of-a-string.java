@@ -1,19 +1,30 @@
 class Solution {
     public String reverseVowels(String s) {
-        Set<Character> set = new HashSet<>(Set.of('a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U'));
-        StringBuilder str = new StringBuilder(s);
-        Stack<Character> st = new Stack<>();
-        for(char c : s.toCharArray())
-            if(set.contains(c))
-                st.push(c);
-        
-        int ind = 0;
-        while(!st.isEmpty()){
-            if(set.contains(s.charAt(ind)))
-                str.setCharAt(ind , st.pop());
-            ind++;
+        int l = 0;
+        int r = s.length() - 1;
+        String vowels = "aeiouAEIOU";
+
+        StringBuilder sb = new StringBuilder(s);
+        while(l < r){
+            if(vowels.indexOf(s.charAt(l)) != -1 && vowels.indexOf(s.charAt(r)) != -1){
+                char temp = s.charAt(l);
+                sb.setCharAt(l , s.charAt(r));
+                sb.setCharAt(r , temp);
+                l++;
+                r--;
+            }
+            else if(vowels.indexOf(s.charAt(l)) != -1)
+                r--;
+            
+            else if(vowels.indexOf(s.charAt(r)) != -1)
+                l++;
+
+            else{
+                l++;
+                r--;
+            }
         }
 
-        return str.toString();
+        return sb.toString();
     }
 }
