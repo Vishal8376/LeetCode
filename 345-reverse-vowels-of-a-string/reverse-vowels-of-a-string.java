@@ -1,30 +1,23 @@
 class Solution {
     public String reverseVowels(String s) {
-        int l = 0;
-        int r = s.length() - 1;
+        int l = 0, r = s.length() - 1;
         String vowels = "aeiouAEIOU";
-
         StringBuilder sb = new StringBuilder(s);
-        while(l < r){
-            if(vowels.indexOf(s.charAt(l)) != -1 && vowels.indexOf(s.charAt(r)) != -1){
-                char temp = s.charAt(l);
-                sb.setCharAt(l , s.charAt(r));
-                sb.setCharAt(r , temp);
-                l++;
-                r--;
-            }
-            else if(vowels.indexOf(s.charAt(l)) != -1)
-                r--;
-            
-            else if(vowels.indexOf(s.charAt(r)) != -1)
+
+        while (l < r) {
+            while (l < r && vowels.indexOf(sb.charAt(l)) == -1)
                 l++;
 
-            else{
-                l++;
+            while (l < r && vowels.indexOf(sb.charAt(r)) == -1)
                 r--;
-            }
+
+            char temp = sb.charAt(l);
+            sb.setCharAt(l, sb.charAt(r));
+            sb.setCharAt(r, temp);
+
+            l++;
+            r--;
         }
-
         return sb.toString();
     }
 }
