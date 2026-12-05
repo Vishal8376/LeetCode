@@ -23,16 +23,16 @@ class Solution {
         
         while (!q.isEmpty()) {
             int size = q.size();
-            List<Integer> list = new ArrayList<>();
+            int last = 0;
             
             for (int i = 0; i < size; i++) {
                 TreeNode curr = q.poll();
-                list.add(curr.val);
+                last = curr.val;
                 if (curr.left != null) q.offer(curr.left);
                 if (curr.right != null) q.offer(curr.right);
             }
             
-            res.add(list.get(list.size() - 1));
+            res.add(last);
         }
         return res;
     }
