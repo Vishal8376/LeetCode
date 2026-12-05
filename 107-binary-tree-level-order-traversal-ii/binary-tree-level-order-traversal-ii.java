@@ -19,7 +19,6 @@
         if (root == null) return res;
 
         Queue<TreeNode> q = new LinkedList<>();
-        Stack<List<Integer>> stack = new Stack<>();
         
         q.offer(root);
         while (!q.isEmpty()) {
@@ -33,13 +32,10 @@
                 if (curr.left != null) q.offer(curr.left);
                 if (curr.right != null) q.offer(curr.right);
             }
-            stack.push(level);
+            res.add(level);
         }
-
-        while (!stack.isEmpty()) {
-            res.add(stack.pop());
-        }
-
+        
+        Collections.reverse(res);
         return res;
     }
 }
