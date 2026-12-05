@@ -32,10 +32,8 @@
                 if (curr.left != null) q.offer(curr.left);
                 if (curr.right != null) q.offer(curr.right);
             }
-            res.add(level);
+            res.add(0 , level);
         }
-        
-        Collections.reverse(res);
         return res;
     }
 }
