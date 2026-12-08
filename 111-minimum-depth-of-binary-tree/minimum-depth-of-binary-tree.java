@@ -15,28 +15,15 @@
  */
 class Solution {
     public int minDepth(TreeNode root) {
-        if (root == null) return 0;
+        if(root == null)
+            return 0;
         
-        Queue<TreeNode> q = new LinkedList<>();
-        q.offer(root);
-        int level = 1;
+        if(root.left == null)
+            return 1 + minDepth(root.right);
         
-        while (!q.isEmpty()) {
-            int size = q.size();
-            
-            for (int i = 0; i < size; i++) {
-                TreeNode curr = q.poll();
+        if(root.right == null)
+            return 1 + minDepth(root.left);
 
-                if(curr.left == null && curr.right == null)
-                    return level;
-                if (curr.left != null) q.offer(curr.left);
-                if (curr.right != null) q.offer(curr.right);
-
-            }
-            
-            level++;
-        }
-        
-        return level;
+        return 1 +Math.min(minDepth(root.left) , minDepth(root.right));
     }
 }
