@@ -20,16 +20,15 @@ class Solution {
         return max;
     }
 
-    private int depth(TreeNode node) {
-        if (node == null) {
+    public int depth(TreeNode root){
+        if(root == null)
             return 0;
-        }
+        
+        int left = Math.max(0 , depth(root.left));
+        int right = Math.max(0 , depth(root.right));
 
-        int left = Math.max(0 , depth(node.left));
-        int right = Math.max(0 , depth(node.right));
-        
-        max = Math.max(max, node.val + left + right);
-        
-        return node.val + Math.max(left , right);
+        max = Math.max(max  , root.val + left + right);
+
+        return root.val + Math.max(left , right);
     }
 }
